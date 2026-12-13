@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with the LUXORA team.">
+  <title>Contact Us | LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-page-hero{background:var(--cream);padding:78px 8%;text-align:center}
+    .contact-page-hero h1{font:clamp(42px,6vw,68px) var(--serif);line-height:1.1;margin:12px 0}
+    .contact-page-hero h1 em{color:var(--accent);font-weight:500}
+    .contact-page-hero p:last-child{max-width:560px;margin:16px auto 0;color:var(--muted);font-size:13px;line-height:1.9}
+    .contact-layout{max-width:1100px;margin:0 auto;padding:70px 7%;display:grid;grid-template-columns:.85fr 1.15fr;gap:65px}
+    .contact-info h2,.contact-form-wrap h2{font:34px var(--serif);margin:8px 0 15px}
+    .contact-info>p{font-size:12px;color:var(--muted);line-height:2}
+    .contact-detail{padding:18px 0;border-bottom:1px solid var(--line)}
+    .contact-detail strong{display:block;font-size:11px;letter-spacing:1px;margin-bottom:5px}
+    .contact-detail span{font-size:12px;color:var(--muted)}
+    .contact-form{display:grid;gap:15px;margin-top:22px}
+    .contact-form label{font-size:10px;font-weight:600}
+    .contact-form input,.contact-form textarea,.contact-form select{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid var(--line);background:white;outline-color:var(--accent);font:12px var(--sans)}
+    .contact-form textarea{resize:vertical;min-height:130px}
+    .contact-form .btn{justify-content:center}
+    .contact-confirm{display:none;margin-top:16px;padding:16px;background:var(--cream);font-size:12px;line-height:1.8}
+    .contact-confirm.show{display:block}
+    @media(max-width:700px){.contact-layout{grid-template-columns:1fr;gap:35px;padding-top:45px}.contact-page-hero{padding:55px 7%}}
+  </style>
+</head>
+<body>
+  <div class="announcement">A LITTLE SOMETHING EXTRA — WE'RE HERE TO HELP</div>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="LUXORA home">LUX<span>O</span>RA<span class="logo-dot">.</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#home" class="nav-link">Home</a>
+      <a href="index.html#shop" class="nav-link">Shop</a>
+      <a href="index.html#story" class="nav-link">Our Story</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="cart-trigger" href="index.html#shop">Back to shop ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-page-hero">
+      <p class="eyebrow">WE'D LOVE TO HEAR FROM YOU</p>
+      <h1>Let's start a <em>conversation.</em></h1>
+      <p>Have a question about a product, an order, or the LUXORA collection? Send our team a message and we'll be happy to help.</p>
+    </section>
+
+    <section class="contact-layout">
+      <div class="contact-info">
+        <p class="eyebrow">CONTACT DETAILS</p>
+        <h2>We're here for you.</h2>
+        <p>Choose the best way to reach out. This student project demonstrates a contact page and front-end form interaction.</p>
+        <div class="contact-detail"><strong>GENERAL ENQUIRIES</strong><span>Use the message form and tell us how we can help.</span></div>
+        <div class="contact-detail"><strong>PRODUCT QUESTIONS</strong><span>Include the product name so the team can identify it.</span></div>
+        <div class="contact-detail"><strong>ORDER SUPPORT</strong><span>Add your order details in the message field if needed.</span></div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <p class="eyebrow">SEND A MESSAGE</p>
+        <h2>Contact our team.</h2>
+        <form class="contact-form" id="contactForm">
+          <label>Your name<input type="text" id="contactName" placeholder="Enter your name" required></label>
+          <label>Email address<input type="email" id="contactEmail" placeholder="name@example.com" required></label>
+          <label>What can we help with?
+            <select id="contactSubject" required>
+              <option value="">Choose a topic</option>
+              <option>Product question</option>
+              <option>Order support</option>
+              <option>General enquiry</option>
+              <option>Feedback</option>
+            </select>
+          </label>
+          <label>Your message<textarea id="contactMessage" placeholder="Write your message here..." required></textarea></label>
+          <button class="btn btn-dark" type="submit">Prepare message ↗</button>
+        </form>
+        <div class="contact-confirm" id="contactConfirm" role="status"></div>
+      </div>
+    </section>
+    <section class="contact-strip">
+      <div><p class="eyebrow">KEEP EXPLORING</p><h2>Find something you love.</h2></div>
+      <a class="btn btn-light" href="index.html#shop">Explore the collection ↗</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo" href="index.html">LUX<span>O</span>RA<span class="logo-dot">.</span></a>
+    <p>Thoughtful finds for everyday living.</p>
+    <span>© 2026 LUXORA. STUDENT PROJECT DEMO.</span>
+  </footer>
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const subject = document.getElementById("contactSubject").value;
+      const message = document.getElementById("contactMessage").value.trim();
+      const result = document.getElementById("contactConfirm");
+      result.textContent = `Thank you, ${name}. Your message has been prepared under "${subject}". This is a front-end student demo, so the message is not sent to a real server.`;
+      result.classList.add("show");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
